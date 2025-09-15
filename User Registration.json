@@ -1,0 +1,168 @@
+{
+  "name": "User Registration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "0e995e63-e794-49cd-b44b-4d25f876974c",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1168,
+        0
+      ],
+      "id": "2707037e-7158-4c1f-b21d-46e1c21a860f",
+      "name": "Webhook",
+      "webhookId": "0e995e63-e794-49cd-b44b-4d25f876974c"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1CZ_Yf0qQ9IoJ2pDNayytcIuIwk7diHarl5IrLBsvngw",
+          "mode": "list",
+          "cachedResultName": "AI Life Architect Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CZ_Yf0qQ9IoJ2pDNayytcIuIwk7diHarl5IrLBsvngw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 744332784,
+          "mode": "list",
+          "cachedResultName": "Sheet1 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CZ_Yf0qQ9IoJ2pDNayytcIuIwk7diHarl5IrLBsvngw/edit#gid=744332784"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "RegistrationDate": "{{$now}}",
+            "UserID": "user_{{$timestamp}}",
+            "UserName": "={{ $json.body.data.fields[0].value }}",
+            "UserEmail": "={{ $json.body.data.fields[1].value }}",
+            "UserGoal": "={{ $json.body.data.fields[2].value }}",
+            "NotificationPreference": "={{ $json.body.data.fields[3].options[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "UserID",
+              "displayName": "UserID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UserName",
+              "displayName": "UserName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UserEmail",
+              "displayName": "UserEmail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UserGoal",
+              "displayName": "UserGoal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NotificationPreference",
+              "displayName": "NotificationPreference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RegistrationDate",
+              "displayName": "RegistrationDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UserDocLink",
+              "displayName": "UserDocLink",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "JournalLog",
+              "displayName": "JournalLog",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -960,
+        0
+      ],
+      "id": "4978f8ea-ca45-4b6d-860b-5f7bbc402b88",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "l5AhhJtYJ8PRruFA",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8a365bdf-dbc5-489f-bdad-f944f0490a59",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e4056b3a9a1bba594bc4a7906a716a8140db98686db88a47fcf855786bf19718"
+  },
+  "id": "elQBU1RpoxL3oBZb",
+  "tags": []
+}
